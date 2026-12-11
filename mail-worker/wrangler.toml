@@ -6,14 +6,20 @@ keep_vars = true
 [observability]
 enabled = true
 
-#[[d1_databases]]
-#binding = "db"			# D1 binding name; do not change
-#database_name = ""		# D1 database name
-#database_id = ""		# D1 database id
+# 自定义域名（Workers Builds 部署时使用）
+[[routes]]
+pattern = "mail.876855.xyz"
+custom_domain = true
 
-#[[kv_namespaces]]
-#binding = "kv"			# KV binding name; do not change
-#id = ""					# KV namespace id
+# 运行时绑定（必须保留，否则 /api/* 会报 502 未绑定）
+[[d1_databases]]
+binding = "db"			# D1 binding name; do not change
+database_name = "cloud-mail"		# D1 database name
+database_id = "d9a1281b-1cae-4707-b970-fd10193bdf2f"		# D1 database id
+
+[[kv_namespaces]]
+binding = "kv"			# KV binding name; do not change
+id = "5acd7e39deee4246b9d603c40d4dcf89"					# KV namespace id
 
 #[[r2_buckets]]
 #binding = "r2"			# R2 binding name; do not change

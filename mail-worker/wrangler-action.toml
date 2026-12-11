@@ -5,6 +5,10 @@ compatibility_date = "2025-06-04"
 [observability]
 enabled = true
 
+[[routes]]
+pattern = "mail.876855.xyz"
+custom_domain = true
+
 [[d1_databases]]
 binding = "db"
 database_name = "cloud-mail"

@@ -45,7 +45,20 @@ jobs:
             echo "has_update=false" >> "$GITHUB_OUTPUT"
           else
             echo "🚀 Upstream has new updates! Syncing..."
+            # 备份本地部署配置：上游会覆盖同名文件，导致 KV/D1 绑定与自定义域名丢失
+            cp mail-worker/wrangler.toml /tmp/wrangler.toml.keep
+            cp mail-worker/wrangler-action.toml /tmp/wrangler-action.toml.keep
+
             git merge upstream/main --ff-only || git merge upstream/main -m "chore: auto sync from upstream maillab/cloud-mail"
+
+            # 合并完成后恢复本地部署配置
+            cp /tmp/wrangler.toml.keep mail-worker/wrangler.toml
+            cp /tmp/wrangler-action.toml.keep mail-worker/wrangler-action.toml
+            if ! git diff --quiet -- mail-worker/wrangler.toml mail-worker/wrangler-action.toml; then
+              git add mail-worker/wrangler.toml mail-worker/wrangler-action.toml
+              git commit -m "chore: keep local deploy bindings after upstream sync"
+            fi
+
             git push origin main
             echo "has_update=true" >> "$GITHUB_OUTPUT"
           fi
